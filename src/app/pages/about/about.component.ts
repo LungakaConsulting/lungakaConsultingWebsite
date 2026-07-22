@@ -30,7 +30,7 @@ export class AboutComponent {
   ];
 
   steps = [
-    { title: 'Understand', desc: 'We start by listening — understanding your context, challenges, and goals.' },
+    { title: 'Understand', desc: 'We start by listening understanding your context, challenges, and goals.' },
     { title: 'Design', desc: 'We design a tailored solution or programme that fits your specific needs and budget.' },
     { title: 'Deliver', desc: 'We implement, train, and deliver with quality and professionalism.' },
     { title: 'Support', desc: 'We stay connected to ensure lasting impact and long-term success.' }
