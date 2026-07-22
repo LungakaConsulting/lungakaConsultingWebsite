@@ -1,0 +1,84 @@
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">Our Story</span>
+    <h1>About Lungaka Consulting</h1>
+    <p>A proudly South African firm dedicated to empowering people and organisations through technology, skills, and opportunity.</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== MISSION & VISION ===== -->
+<section class="section">
+  <div class="container mv-grid">
+    <div class="mv-card mission">
+      <div class="mv-icon">🎯</div>
+      <h2>Our Mission</h2>
+      <p>To bridge the gap between technology, skills, and opportunity — delivering integrated solutions that help individuals grow, businesses modernise, and communities advance.</p>
+    </div>
+    <div class="mv-card vision">
+      <div class="mv-icon">🔭</div>
+      <h2>Our Vision</h2>
+      <p>To be South Africa's most trusted partner for technology consulting, digital education, and human capital development — from township to boardroom.</p>
+    </div>
+    <div class="mv-card values">
+      <div class="mv-icon">💡</div>
+      <h2>Our Values</h2>
+      <ul>
+        <li *ngFor="let v of values"><span class="dot-v"></span>{{ v }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHO WE SERVE ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Who We Serve</span>
+      <h2 class="section-title">Our Clients & Beneficiaries</h2>
+      <p class="section-subtitle">We work across a wide range of sectors and audience groups.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card" *ngFor="let a of audiences">
+        <div class="audience-icon">{{ a.icon }}</div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section class="section">
+  <div class="container approach-grid">
+    <div>
+      <span class="badge">Our Approach</span>
+      <h2 class="section-title">Integrated. Human-Centred. Results-Driven.</h2>
+      <p>We don't just provide services in isolation. We look at the full picture — whether that means building a system for your business while training your staff to use it, or helping a young person choose a career and then preparing them for the job market.</p>
+      <p style="margin-top:1rem">This integrated approach means our clients get more value, better outcomes, and a long-term partner rather than a once-off provider.</p>
+    </div>
+    <div class="steps">
+      <div class="step" *ngFor="let s of steps; let i = index">
+        <div class="step-num">{{ i + 1 }}</div>
+        <div>
+          <h4>{{ s.title }}</h4>
+          <p>{{ s.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <h2>Ready to Work With Us?</h2>
+    <p>Reach out today and let's explore how we can help you or your organisation move forward.</p>
+    <a routerLink="/contact" class="btn btn-accent">Get in Touch</a>
+  </div>
+</section>

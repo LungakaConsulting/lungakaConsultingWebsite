@@ -1,0 +1,191 @@
+/* =============================================
+   APP SHELL — Navbar & Footer
+   ============================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background var(--transition), box-shadow var(--transition);
+  padding: 1.25rem 0;
+
+  &.scrolled {
+    background: rgba(17, 24, 39, .96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    padding: .85rem 0;
+  }
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--white);
+  span { color: var(--accent); }
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+
+  a {
+    color: rgba(255,255,255,.85);
+    font-weight: 500;
+    font-size: .9rem;
+    padding: .45rem .85rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition), background var(--transition);
+    text-decoration: none;
+
+    &:hover { color: var(--white); background: rgba(255,255,255,.1); }
+    &.active { color: var(--white); font-weight: 600; }
+  }
+
+  .nav-cta {
+    margin-left: .5rem;
+    background: var(--primary);
+    color: var(--white);
+    padding: .5rem 1.25rem;
+
+    &:hover { background: var(--primary-dark); }
+  }
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .4rem;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+}
+
+/* ===== Main content offset for fixed navbar ===== */
+main {
+  padding-top: 0; /* Each page hero handles its own top padding */
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--dark-2);
+  color: rgba(255,255,255,.7);
+  padding: 3rem 0 2rem;
+  margin-top: 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.footer .brand-text {
+  color: var(--white);
+  span { color: var(--accent); }
+}
+
+.footer-tagline {
+  font-size: .9rem;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.5rem;
+
+  a {
+    color: rgba(255,255,255,.65);
+    font-size: .9rem;
+    transition: color var(--transition);
+    &:hover { color: var(--white); }
+  }
+}
+
+.footer-copy {
+  font-size: .8rem;
+  color: rgba(255,255,255,.4);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 1.25rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    z-index: 999;
+
+    &.open { transform: translateX(0); }
+
+    a {
+      font-size: 1.25rem;
+      padding: .75rem 2rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-cta { margin-top: 1rem; width: auto; }
+  }
+}

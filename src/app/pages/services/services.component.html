@@ -1,0 +1,130 @@
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">What We Offer</span>
+    <h1>Our Services</h1>
+    <p>Ten core service categories — and a growing pipeline — designed to help individuals, businesses, schools, and communities thrive.</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES OVERVIEW ===== -->
+<section class="section">
+  <div class="container">
+    <div class="overview-grid">
+      <button
+        class="overview-chip"
+        *ngFor="let cat of categories; let i = index"
+        [style.--chip-color]="cat.color"
+        (click)="toggleCategory(i)">
+        <span class="chip-icon">{{ cat.icon }}</span>
+        <span class="chip-num">{{ cat.num }}</span>
+        <span class="chip-title">{{ cat.title }}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE DETAIL CARDS ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Full Breakdown</span>
+      <h2 class="section-title">Detailed Service Listing</h2>
+      <p class="section-subtitle">Click any category to expand it and see everything we offer.</p>
+    </div>
+
+    <div class="accordion">
+      <div
+        class="accordion-item"
+        *ngFor="let cat of categories; let i = index"
+        [class.open]="activeCategory === i">
+
+        <button class="accordion-header" (click)="toggleCategory(i)" [style.--cat-color]="cat.color">
+          <div class="acc-left">
+            <span class="acc-num">{{ cat.num }}</span>
+            <span class="acc-icon">{{ cat.icon }}</span>
+            <div class="acc-titles">
+              <h3>{{ cat.title }}</h3>
+              <p>{{ cat.desc }}</p>
+            </div>
+          </div>
+          <span class="acc-chevron" [class.rotated]="activeCategory === i">›</span>
+        </button>
+
+        <div class="accordion-body" *ngIf="activeCategory === i">
+          <div class="sub-services-grid">
+            <div class="sub-service" *ngFor="let sub of cat.services">
+              <h4>{{ sub.title }}</h4>
+              <ul>
+                <li *ngFor="let item of sub.items">
+                  <span class="dot" [style.background]="cat.color"></span>
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FULL SERVICE LIST (always visible) ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Complete Catalogue</span>
+      <h2 class="section-title">All Services at a Glance</h2>
+    </div>
+    <div class="full-grid">
+      <div class="full-card" *ngFor="let cat of categories" [style.--card-color]="cat.color">
+        <div class="full-card-header">
+          <span class="full-icon">{{ cat.icon }}</span>
+          <div>
+            <span class="full-num">{{ cat.num }}</span>
+            <h3>{{ cat.title }}</h3>
+          </div>
+        </div>
+        <div class="sub-group" *ngFor="let sub of cat.services">
+          <h5>{{ sub.title }}</h5>
+          <ul>
+            <li *ngFor="let item of sub.items">{{ item }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FUTURE SERVICES ===== -->
+<section class="future-section">
+  <div class="container">
+    <div class="future-inner">
+      <div class="future-text">
+        <span class="badge">Looking Ahead</span>
+        <h2 class="section-title">Future Services</h2>
+        <p>As Lungaka Consulting grows, we are building towards an even more comprehensive offering — from accredited training to digital innovation hubs.</p>
+      </div>
+      <ul class="future-list">
+        <li *ngFor="let fs of futureServices">
+          <span class="future-dot">◆</span>
+          {{ fs }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <h2>Need a Service?</h2>
+    <p>Tell us what you're looking for and we'll put together the right solution for you.</p>
+    <a routerLink="/contact" class="btn btn-accent">Enquire Now</a>
+  </div>
+</section>

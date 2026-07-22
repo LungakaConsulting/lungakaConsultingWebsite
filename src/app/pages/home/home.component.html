@@ -1,0 +1,100 @@
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="badge">South Africa's Growth Partner</span>
+    <h1>Empowering People &amp;<br>Businesses Through<br><span class="highlight">Technology &amp; Skills</span></h1>
+    <p class="hero-sub">
+      From software development and digital transformation to career guidance, youth empowerment,
+      and entrepreneurship support — we help you grow, learn, and succeed.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/services" class="btn btn-primary">Explore Our Services</a>
+      <a routerLink="/contact" class="btn btn-outline-white">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10+</strong><span>Service Areas</span></div>
+      <div class="stat"><strong>100+</strong><span>Services Offered</span></div>
+      <div class="stat"><strong>∞</strong><span>Possibilities</span></div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== WHAT WE DO ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">What We Do</span>
+      <h2 class="section-title">A Full-Spectrum Partner</h2>
+      <p class="section-subtitle">We combine technology, education, and human development into one integrated offering.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar" *ngFor="let p of pillars">
+        <div class="pillar-icon">{{ p.icon }}</div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED SERVICES ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Our Services</span>
+      <h2 class="section-title">Everything You Need to Grow</h2>
+      <p class="section-subtitle">Explore our 10 core service categories designed for individuals, businesses, schools, and communities.</p>
+    </div>
+    <div class="services-grid">
+      <a routerLink="/services" class="service-card" *ngFor="let s of featuredServices">
+        <div class="service-number">{{ s.num }}</div>
+        <div class="service-icon">{{ s.icon }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.summary }}</p>
+        <span class="service-link">Learn more →</span>
+      </a>
+    </div>
+    <div class="cta-center">
+      <a routerLink="/services" class="btn btn-primary">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section">
+  <div class="container why-grid">
+    <div class="why-text">
+      <span class="badge">Why Lungaka Consulting</span>
+      <h2 class="section-title">Built Around Your Success</h2>
+      <p>We are a proudly South African consulting firm committed to bridging the gap between technology, opportunity, and people. Whether you are a student choosing a career path, a business needing a custom system, or a community organisation seeking digital literacy training — we have a solution for you.</p>
+      <ul class="why-list">
+        <li *ngFor="let w of whyUs">
+          <span class="check">✓</span> {{ w }}
+        </li>
+      </ul>
+      <a routerLink="/about" class="btn btn-primary" style="margin-top:1.5rem">About Us</a>
+    </div>
+    <div class="why-visual">
+      <div class="visual-card" *ngFor="let v of visualCards">
+        <div class="vc-icon">{{ v.icon }}</div>
+        <strong>{{ v.label }}</strong>
+        <span>{{ v.desc }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <h2>Ready to Get Started?</h2>
+    <p>Let's talk about how Lungaka Consulting can help you or your organisation move forward.</p>
+    <a routerLink="/contact" class="btn btn-accent">Contact Us Today</a>
+  </div>
+</section>

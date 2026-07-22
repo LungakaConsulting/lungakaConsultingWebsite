@@ -1,0 +1,113 @@
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>Have a question, need a quote, or want to explore how we can help? We'd love to hear from you.</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="section">
+  <div class="container contact-grid">
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h2>Let's Start a Conversation</h2>
+      <p>Whether you're looking for a new website, software system, training programme, career support, or anything in between — reach out and we'll respond promptly.</p>
+
+      <div class="info-items">
+        <div class="info-item" *ngFor="let info of contactInfo">
+          <div class="info-icon">{{ info.icon }}</div>
+          <div>
+            <strong>{{ info.label }}</strong>
+            <span>{{ info.value }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-interest">
+        <h3>What are you interested in?</h3>
+        <div class="interest-tags">
+          <span class="tag" *ngFor="let tag of interestTags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-wrap">
+
+      <!-- Success banner -->
+      <div class="form-banner success-banner" *ngIf="isSuccess">
+        <span class="banner-icon">✅</span>
+        <div>
+          <strong>Message sent!</strong>
+          <p>Thanks for reaching out. We'll get back to you within 1–2 business days.</p>
+        </div>
+      </div>
+
+      <!-- Error banner -->
+      <div class="form-banner error-banner" *ngIf="isError">
+        <span class="banner-icon">⚠️</span>
+        <div>
+          <strong>Couldn't send message</strong>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+
+      <form class="contact-form" (submit)="onSubmit($event)" novalidate *ngIf="!isSuccess">
+        <h3>Send us a Message</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input id="firstName" type="text" name="firstName" [(ngModel)]="form.firstName"
+                   placeholder="Your first name" required [disabled]="isSending">
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input id="lastName" type="text" name="lastName" [(ngModel)]="form.lastName"
+                   placeholder="Your last name" [disabled]="isSending">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input id="email" type="email" name="email" [(ngModel)]="form.email"
+                 placeholder="you@example.com" required [disabled]="isSending">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" name="phone" [(ngModel)]="form.phone"
+                 placeholder="+27 xx xxx xxxx" [disabled]="isSending">
+        </div>
+
+        <div class="field">
+          <label for="service">Service of Interest</label>
+          <select id="service" name="service" [(ngModel)]="form.service" [disabled]="isSending">
+            <option value="">— Select a service area —</option>
+            <option *ngFor="let s of serviceOptions" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" [(ngModel)]="form.message"
+                    rows="5" placeholder="Tell us about your project, question, or need…"
+                    required [disabled]="isSending"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn" [disabled]="isSending">
+          <span class="spinner" *ngIf="isSending"></span>
+          {{ isSending ? 'Sending…' : 'Send Message' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

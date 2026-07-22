@@ -1,6 +1,30 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';
+import { provideRouter } from '@angular/router';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter([
+      {
+        path: '',
+        loadComponent: () => import('./app/pages/home/home.component').then(m => m.HomeComponent)
+      },
+      {
+        path: 'about',
+        loadComponent: () => import('./app/pages/about/about.component').then(m => m.AboutComponent)
+      },
+      {
+        path: 'services',
+        loadComponent: () => import('./app/pages/services/services.component').then(m => m.ServicesComponent)
+      },
+      {
+        path: 'contact',
+        loadComponent: () => import('./app/pages/contact/contact.component').then(m => m.ContactComponent)
+      },
+      {
+        path: '**',
+        redirectTo: ''
+      }
+    ])
+  ]
+});
