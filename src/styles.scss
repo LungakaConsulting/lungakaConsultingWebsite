@@ -11,24 +11,25 @@
 }
 
 :root {
-  --primary:       #0066cc;
-  --primary-dark:  #004fa3;
-  --primary-light: #e8f2ff;
-  --accent:        #f59e0b;
-  --accent-dark:   #d97706;
-  --dark:          #111827;
-  --dark-2:        #1f2937;
-  --mid:           #374151;
-  --muted:         #6b7280;
-  --light:         #f9fafb;
+  /* Lungaka brand colours from logo */
+  --primary:       #0077cc;  /* Bright blue */
+  --primary-dark:  #1a2b4a;  /* Dark navy */
+  --primary-light: #e6f4ff;  /* Light blue tint */
+  --accent:        #4db8f0;  /* Sky blue */
+  --accent-dark:   #2a9fd8;  /* Darker sky blue */
+  --dark:          #1a2b4a;  /* Navy (matches logo) */
+  --dark-2:        #2a3f5f;  /* Lighter navy */
+  --mid:           #4a5f7f;  /* Mid blue-grey */
+  --muted:         #6b7c96;  /* Muted blue */
+  --light:         #f8fafc;  /* Off-white */
   --white:         #ffffff;
-  --border:        #e5e7eb;
+  --border:        #d4dce6;
   --radius-sm:     6px;
   --radius:        12px;
   --radius-lg:     20px;
-  --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
-  --shadow:        0 4px 16px rgba(0,0,0,.10);
-  --shadow-lg:     0 12px 40px rgba(0,0,0,.14);
+  --shadow-sm:     0 1px 3px rgba(26,43,74,.08);
+  --shadow:        0 4px 16px rgba(26,43,74,.10);
+  --shadow-lg:     0 12px 40px rgba(26,43,74,.14);
   --transition:    .25s ease;
   --max-width:     1200px;
 }

@@ -2,8 +2,18 @@
 <header class="navbar" [class.scrolled]="scrolled">
   <div class="nav-inner container">
     <a routerLink="/" class="brand">
-      <span class="brand-icon">L</span>
-      <span class="brand-text">Lungaka <span>Consulting</span></span>
+      <!-- Lungaka LC logo mark -->
+      <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#0077cc" stroke-width="3"/>
+        <!-- L shape -->
+        <path d="M 30 25 L 30 60 L 55 60" fill="none" stroke="#0077cc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Arrow/C shape -->
+        <path d="M 65 40 Q 75 40 75 50 Q 75 60 65 60 L 55 60" fill="none" stroke="#0077cc" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text-wrap">
+        <span class="brand-name">LUNGAKA</span>
+        <span class="brand-sub">CONSULTING</span>
+      </div>
     </a>
 
     <nav class="nav-links" [class.open]="menuOpen">
@@ -28,19 +38,39 @@
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-icon">L</span>
-      <span class="brand-text">Lungaka <span>Consulting</span></span>
+    <div class="footer-brand-section">
+      <a routerLink="/" class="footer-brand">
+        <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="none" stroke="#0077cc" stroke-width="3"/>
+          <path d="M 30 25 L 30 60 L 55 60" fill="none" stroke="#0077cc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 65 40 Q 75 40 75 50 Q 75 60 65 60 L 55 60" fill="none" stroke="#0077cc" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-name">LUNGAKA</span>
+          <span class="brand-sub">CONSULTING (PTY) LTD</span>
+        </div>
+      </a>
+      <p class="footer-tagline">Empowering people and businesses through technology, training, and transformation.</p>
     </div>
-    <p class="footer-tagline">Empowering people and businesses through technology, training, and transformation.</p>
 
-    <div class="footer-links">
-      <a routerLink="/">Home</a>
-      <a routerLink="/about">About</a>
-      <a routerLink="/services">Services</a>
-      <a routerLink="/contact">Contact</a>
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p><strong>Ms NP Hadebe</strong> — Managing Director</p>
+      <p>📧 ntombiehadebe&#64;gmail.com</p>
+      <p>📱 +27 83 752 1674</p>
+      <p>📍 No 8 St Remy, 22 Rush Close<br>Arundo Estate, Centurion 0157</p>
     </div>
 
-    <p class="footer-copy">&copy; {{ year }} Lungaka Consulting. All rights reserved.</p>
+    <div class="footer-links-wrap">
+      <h4>Quick Links</h4>
+      <div class="footer-links">
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/services">Services</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+    </div>
+
+    <p class="footer-copy">&copy; {{ year }} Lungaka Consulting (Pty) Ltd. All rights reserved.</p>
   </div>
 </footer>

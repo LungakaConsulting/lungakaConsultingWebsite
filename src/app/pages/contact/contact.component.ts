@@ -27,8 +27,8 @@ export class ContactComponent {
 
   contactInfo = [
     { icon: '📧', label: 'Email', value: 'ntombiehadebe@gmail.com' },
-    { icon: '📱', label: 'Phone', value: '+27 (0)XX XXX XXXX' },
-    { icon: '📍', label: 'Location', value: 'South Africa' }
+    { icon: '📱', label: 'Phone', value: '+27 83 752 1674' },
+    { icon: '📍', label: 'Location', value: 'No 8 St Remy, 22 Rush Close\nArundo Estate, Centurion 0157' }
   ];
 
   interestTags = [
